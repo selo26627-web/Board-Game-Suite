@@ -140,6 +140,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Board-Game-Suite.cpp" />
+    <ClCompile Include="NumericalSmartPlayer.cpp" />
+    <ClCompile Include="NumericalUI.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="NumericalSmartPlayer.h" />
+    <ClInclude Include="NumericalUI.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
