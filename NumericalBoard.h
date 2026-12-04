@@ -16,6 +16,5 @@ public:
 	bool is_win(const bgf::Player<int>& player) const override;
 	bool is_draw(const bgf::Player<int>& player) const override;
 
-
 };
 

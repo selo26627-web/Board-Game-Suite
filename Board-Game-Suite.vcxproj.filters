@@ -15,8 +15,32 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Board-Game-Suite.cpp">
+    <ClCompile Include="Board-Game-Suite\Numerical Tic Tac Toe\NumericalBoard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>    </ClCompile>
+    <ClCompile Include="Board-Game-Suite\Numerical Tic Tac Toe\NumericalUI.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="XO_Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BoardGame_Framework.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="XO_Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+       </ClInclude>
+    <ClInclude Include="Board-Game-Suite\Numerical Tic Tac Toe\NumericalUI.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="NumericalBoard.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
