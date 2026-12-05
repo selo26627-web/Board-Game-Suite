@@ -1,8 +1,6 @@
-
 #include <iostream>
 #include "NumericalBoard.h"
 #include "NumericalUI.h"
-
 using namespace std;
 
 // Numerical Game entry point
@@ -50,7 +48,7 @@ public:
                     cout << "Wrong choice! Please try again from the options listed above.\n";
             }
 
-            cout << "\nReturning to the main menu :(\n\n";
+            cout << "\nReturning to the main menu :(\n";
         }
     }
 };
