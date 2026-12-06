@@ -12,8 +12,3 @@ void run_numerical_game()
     bgf::GameEngine<int> engine(board, players, ui);
     engine.run();
 }
-int main()
-{
-    run_numerical_game();
-    return 0;
-}

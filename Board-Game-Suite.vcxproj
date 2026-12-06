@@ -143,7 +143,19 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Board-Game-Suite.cpp" />
+    <ClCompile Include="Infinity_Game.cpp" />
+    <ClCompile Include="Menu.cpp" />
+    <ClCompile Include="Numerical Tic Tac Toe\NumericalBoard.cpp" />
+    <ClCompile Include="NumericalSmartPlayer.cpp" />
+    <ClCompile Include="NumericalUI.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BoardGame_Framework.h" />
+    <ClInclude Include="Infinity_Game.h" />
+    <ClInclude Include="Menu.h" />
+    <ClInclude Include="NumericalBoard.h" />
+    <ClInclude Include="NumericalSmartPlayer.h" />
+    <ClInclude Include="NumericalUI.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
