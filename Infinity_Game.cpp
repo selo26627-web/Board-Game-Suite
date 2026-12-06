@@ -103,3 +103,12 @@ std::optional<bgf::Move<char>> InfinityConsoleUI::get_human_move(const bgf::Play
 
     return bgf::Move<char>(x, y, player.get_symbol());
 }
+void run_infinity_game()
+{
+    auto board = std::make_shared<InfinityBoard>();
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
