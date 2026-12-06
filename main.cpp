@@ -1,10 +1,11 @@
 #include "BoardGame_Framework.h"
-#include "XO_Game.h"
+#include "Infinity_Game.h"
 #include <iostream>
+#include <limits>
 
-void play_xo() {
-    auto ui = std::make_shared<XOConsoleUI>();
-    auto board = std::make_shared<XOBoard>();
+void play_infinity() {
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto board = std::make_shared<InfinityBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -14,11 +15,11 @@ void play_xo() {
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
-            << "==============================\n"
-            << "1. Classic X-O (3x3)\n"
-            << "0. Exit\n"
-            << "Choose a game: ";
+                  << "   FCAI Board Games Menu\n"
+                  << "==============================\n"
+                  << "1. Infinity Tic-Tac-Toe\n"
+                  << "0. Exit\n"
+                  << "Choose a game: ";
 
         int choice;
         if (!(std::cin >> choice)) {
@@ -31,7 +32,7 @@ int main() {
 
         switch (choice) {
         case 1:
-            play_xo();
+            play_infinity();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
