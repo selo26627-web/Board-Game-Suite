@@ -1,0 +1,47 @@
+#pragma once
+
+#include "BoardGame_Framework.h"
+#include <array>
+#include <deque>
+#include <memory>
+#include <optional>
+#include <utility>
+#include <vector>
+
+class InfinityBoard : public bgf::Board<char> {
+private:
+    static constexpr char BLANK = ' ';
+    static constexpr std::size_t MAX_MARKS = 6;
+
+    std::deque<std::pair<int, int>> history;
+
+    bool has_line(char s) const;
+    void evict_oldest();
+
+public:
+    InfinityBoard();
+
+    bool update_board(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+
+    std::unique_ptr<bgf::Board<char>> clone() const override;
+    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+};
+
+class InfinityConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    InfinityConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+};
+void run_infinity_game()
+{
+    auto board = std::make_shared<InfinityBoard>();
+    auto ui = std::make_shared<InfinityConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> engine(board, players, ui);
+    engine.run();
+}
