@@ -1,6 +1,5 @@
 #include "BoardGame_Framework.h"
 #include "NumericalUI.h"
-#include "NumericalSmartPlayer.h"
 #include "NumericalBoard.h"
 
 #include <iostream>
@@ -28,7 +27,8 @@ NumericalUI::setup_players()
             break;
 
         case bgf::PlayerType::AI:
-            players[i] = std::make_shared<NumericalSmartPlayer>(name, symbol);
+            std::cout << "AI is not implemented. Using Random Player instead." << std::endl;
+            players[i] = std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
             break;
         }
     }
@@ -57,12 +57,12 @@ std::optional<bgf::Move<int>> NumericalUI::get_human_move(
 
     return bgf::Move<int>(row, column, number);
 }
-    void run_numerical_game()
+void run_numerical_game()
 {
-       auto board = std::make_shared<NumericalBoard>();
-       auto ui = std::make_shared<NumericalUI>();
-       auto players = ui->setup_players();
+    auto board = std::make_shared<NumericalBoard>();
+    auto ui = std::make_shared<NumericalUI>();
+    auto players = ui->setup_players();
 
-       bgf::GameEngine<int> engine(board, players, ui);
-       engine.run();
+    bgf::GameEngine<int> engine(board, players, ui);
+    engine.run();
 }
