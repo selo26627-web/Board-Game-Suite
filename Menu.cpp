@@ -1,6 +1,6 @@
-=======
 #include <iostream>
 #include "Menu.h"
+#include <limits>
 using namespace std;
 
 void run_numerical_game();
@@ -24,7 +24,12 @@ void Menu::displayMenu() {
 
         cout << "=======================================\n";
         cout << "Enter your choice: ";
-        cin >> choice;
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input! Please enter a number.\n";
+            continue;
+        }
 
         cout << "\n";
 
@@ -56,4 +61,3 @@ int main() {
 
     return 0;
 }
-(Integrate Infinity and Numerical games with main menu)
