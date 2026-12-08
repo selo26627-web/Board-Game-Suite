@@ -26,10 +26,7 @@ NumericalUI::setup_players()
             players[i] = std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
             break;
 
-        case bgf::PlayerType::AI:
-            std::cout << "AI is not implemented. Using Random Player instead." << std::endl;
-            players[i] = std::make_shared<bgf::RandomPlayer<int>>(name, symbol);
-            break;
+        
         }
     }
 
