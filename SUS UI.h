@@ -22,3 +22,4 @@ public:
     void display_board_matrix(
         const std::vector<std::vector<char>>& matrix) const override;
 };
+void play_sus();

@@ -60,4 +60,11 @@ void SUSConsoleUI::display_board_matrix(
 
     std::cout << "Score | S: " << sus_board.get_score('S')
         << " | U: " << sus_board.get_score('U') << '\n';
+}    void play_sus() {
+    auto board = std::make_shared<SUSBoard>();
+    auto ui = std::make_shared<SUSConsoleUI>(*board);
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
 }
