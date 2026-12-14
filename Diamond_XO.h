@@ -1,0 +1,38 @@
+#pragma once
+#include "BoardGame_Framework.h"
+#include <array>
+#include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
+class DiamondBoard : public bgf::Board<char> {
+public:
+    static constexpr char BLANK = ' ';
+    static constexpr char DEAD = '.';
+    static constexpr int SIZE = 7;
+    static constexpr int CELLS = 25;
+
+    DiamondBoard();
+
+    bool update_board(const bgf::Move<char>& move) override;
+    bool is_win(const bgf::Player<char>& player) const override;
+    bool is_draw(const bgf::Player<char>& player) const override;
+
+    std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+
+private:
+    struct Line {
+        int dir;
+        std::vector<int> cells;
+    };
+    std::vector<Line> find_lines(char s, int len) const;
+};
+
+class DiamondConsoleUI : public bgf::ConsoleUI<char> {
+public:
+    DiamondConsoleUI();
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+    std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
+};
