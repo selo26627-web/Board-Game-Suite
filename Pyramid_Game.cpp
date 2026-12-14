@@ -2,10 +2,7 @@
 #include <iostream>
 #include <limits>
 
-// ==================== PyramidBoard ====================
 
-// 3x5 grid. Everything starts as OUTSIDE, then the 9 pyramid cells are opened:
-// 1 cell in row 0, 3 cells in row 1, 5 cells in row 2.
 PyramidBoard::PyramidBoard()
     : bgf::Board<char>(3, 5, OUTSIDE) {
     board[0][2] = BLANK;
@@ -13,14 +10,10 @@ PyramidBoard::PyramidBoard()
     for (int c = 0; c <= 4; ++c) board[2][c] = BLANK;
 }
 
-// A cell is playable if it is on the grid and not marked OUTSIDE.
 bool PyramidBoard::is_playable(int x, int y) const {
     return in_bounds(x, y) && board[x][y] != OUTSIDE;
 }
 
-// True if symbol s has 3 consecutive marks in any direction. A line only counts
-// if all 3 of its cells are inside the pyramid, so the lines are automatically:
-// the middle row, 3 groups in the base row, the middle column and the 2 long diagonals.
 bool PyramidBoard::has_line(char s) const {
     const int dx[4] = { 0, 1, 1, 1 };
     const int dy[4] = { 1, 0, 1, -1 };
@@ -41,13 +34,12 @@ bool PyramidBoard::has_line(char s) const {
     return false;
 }
 
-// Places a mark. Returns false for an invalid move so the engine asks again.
 bool PyramidBoard::update_board(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
     char sym = move.get_symbol();
 
-    if (!is_playable(x, y) || board[x][y] != BLANK) return false;  // outside or occupied
+    if (!is_playable(x, y) || board[x][y] != BLANK) return false;  
     if (sym != 'X' && sym != 'O') return false;
 
     board[x][y] = sym;
@@ -55,7 +47,6 @@ bool PyramidBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-// Removes a mark (used by AI search).
 bool PyramidBoard::undo_move(const bgf::Move<char>& move) {
     int x = move.get_x();
     int y = move.get_y();
@@ -71,7 +62,6 @@ bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
     return has_line(player.get_symbol());
 }
 
-// The pyramid has 9 cells: if all are filled and nobody has a line, it is a draw.
 bool PyramidBoard::is_draw(const bgf::Player<char>& player) const {
     return n_moves == 9 && !has_line(player.get_symbol());
 }
@@ -80,7 +70,6 @@ std::unique_ptr<bgf::Board<char>> PyramidBoard::clone() const {
     return std::make_unique<PyramidBoard>(*this);
 }
 
-// All empty playable cells (used by RandomPlayer).
 std::vector<bgf::Move<char>> PyramidBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
     for (int i = 0; i < rows; ++i) {
@@ -91,7 +80,6 @@ std::vector<bgf::Move<char>> PyramidBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
-// ==================== PyramidConsoleUI ====================
 
 PyramidConsoleUI::PyramidConsoleUI()
     : bgf::ConsoleUI<char>(3) {
@@ -120,7 +108,6 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> PyramidConsoleUI::setup_player
     };
 }
 
-// Reads a row (0 to 2) and a column (0 to 4). Cells marked '#' are rejected by the board.
 std::optional<bgf::Move<char>> PyramidConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()

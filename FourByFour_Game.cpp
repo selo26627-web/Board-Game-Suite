@@ -3,20 +3,12 @@
 #include <iostream>
 #include <limits>
 
-// ==================== FourByFourBoard ====================
-
-// Starting position (as in the assignment picture):
-//   O X O X
-//   . . . .
-//   . . . .
-//   X O X O
 FourByFourBoard::FourByFourBoard()
     : bgf::Board<char>(4, 4, BLANK) {
     board[0] = { 'O', 'X', 'O', 'X' };
     board[3] = { 'X', 'O', 'X', 'O' };
 }
 
-// True if symbol s has 3 consecutive tokens in any of the 4 directions.
 bool FourByFourBoard::has_line(char s) const {
     const int dx[4] = { 0, 1, 1, 1 };
     const int dy[4] = { 1, 0, 1, -1 };
@@ -37,9 +29,8 @@ bool FourByFourBoard::has_line(char s) const {
     return false;
 }
 
-// Moves a token. Returns false for an invalid move so the engine asks again.
 bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
-    if (!move.has_origin()) return false;            // this game needs a "from" cell
+    if (!move.has_origin()) return false;            
 
     int tx = move.get_x();
     int ty = move.get_y();
@@ -49,11 +40,11 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
 
     if (sym != 'X' && sym != 'O') return false;
     if (!in_bounds(tx, ty) || !in_bounds(fx, fy)) return false;
-    if (board[fx][fy] != sym) return false;          // must move one of your own tokens
-    if (board[tx][ty] != BLANK) return false;        // destination must be empty
+    if (board[fx][fy] != sym) return false;          
+    if (board[tx][ty] != BLANK) return false;        
 
     int distance = std::abs(tx - fx) + std::abs(ty - fy);
-    if (distance != 1) return false;                 // one step, horizontal or vertical only
+    if (distance != 1) return false;                 
 
     board[fx][fy] = BLANK;
     board[tx][ty] = sym;
@@ -61,7 +52,6 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
     return true;
 }
 
-// Reverses a move (used by AI search): moves the token back to its origin.
 bool FourByFourBoard::undo_move(const bgf::Move<char>& move) {
     if (!move.has_origin()) return false;
 
@@ -83,8 +73,6 @@ bool FourByFourBoard::is_win(const bgf::Player<char>& player) const {
     return has_line(player.get_symbol());
 }
 
-// Tokens can keep moving forever, so a draw only happens when the next player is
-// completely blocked and cannot move.
 bool FourByFourBoard::is_draw(const bgf::Player<char>& player) const {
     return !has_line(player.get_symbol()) &&
            get_valid_moves(opponent_of(player.get_symbol())).empty();
@@ -94,7 +82,6 @@ std::unique_ptr<bgf::Board<char>> FourByFourBoard::clone() const {
     return std::make_unique<FourByFourBoard>(*this);
 }
 
-// Every legal step of every token of the given symbol.
 std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const {
     const int dx[4] = { -1, 1, 0, 0 };
     const int dy[4] = { 0, 0, -1, 1 };
@@ -115,7 +102,6 @@ std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const
     return moves;
 }
 
-// ==================== FourByFourConsoleUI ====================
 
 FourByFourConsoleUI::FourByFourConsoleUI()
     : bgf::ConsoleUI<char>(3) {
@@ -144,7 +130,6 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FourByFourConsoleUI::setup_pla
     };
 }
 
-// Reads 4 numbers (0 to 3): the token's current cell, then the cell to move it to.
 std::optional<bgf::Move<char>> FourByFourConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int fx, fy, tx, ty;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
