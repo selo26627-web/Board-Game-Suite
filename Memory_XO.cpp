@@ -110,7 +110,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MemoryConsoleUI::setup_players
 std::optional<bgf::Move<char>> MemoryConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-              << "), enter y and x (0 to 2): ";
+              << "), enter row and column (0 to 2): ";
 
     if (!(std::cin >> x >> y)) {
         std::cin.clear();
